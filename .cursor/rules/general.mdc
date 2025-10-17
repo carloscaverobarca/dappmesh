@@ -1,0 +1,73 @@
+---
+alwaysApply: true
+---
+## Communication & Workflow Rules
+
+- **Clarify ambiguities**: Ask for clarification when requirements are unclear.
+- **TDD first**: Begin features/fixes with a failing test; use behavior-focused names.
+- **Tidy first**: Keep structural changes separate from behavioral changes.
+- **Small, frequent commits**: Commit only when tests pass; one logical change per commit.
+- **Code quality**: Prefer readability/maintainability; remove duplication; keep functions focused.
+- **Error handling**: Use proper error types and propagation; prefer combinators over pattern matching for `Option`/`Result`.
+- **Documentation**: Document public APIs and complex logic; keep docs current.
+- **Testing discipline**: Co-locate unit tests; use integration tests for cross-crate behavior; run all tests, lints, and formatters before merging.
+- **Feedback**: Provide honest, constructive, technical feedback.
+- **No unneeded comments**: Code should be self-explanatory; remove redundant comments.
+
+## Agent/AI Collaboration
+
+- **Explicit instructions**: Define desired outcomes, acceptance criteria, and constraints.
+- **Status updates**: Maintain a visible todo list and update progress for multi-step tasks.
+- **No sycophancy**: Avoid empty praise; focus on actionable, technical feedback.
+- **Pre-commit checks**: Always run `cargo fmt`, `cargo clippy -- -D warnings`, and `cargo test` before committing.
+- **Rust style**: Use functional style, early returns, explicit types on public APIs; avoid `unwrap`/`expect` outside tests.
+
+## Build & Test Conventions
+
+- **Primary interface**: Use Make targets to standardize workflows.
+  - `make check`: workspace checks, formatting, and dependency sanity.
+  - `make quick`: fast incremental build.
+  - `make test`: unit tests; `make integration-test`: integration tests.
+  - `make build`: full optimized build; `make clean`: clean artifacts.
+- **Cargo-make required**: If missing, follow the on-screen install hint from `make`.
+- **CI strictness**: Treat clippy warnings as errors. Fix or silence with justification.
+
+## Git & PR Workflow
+
+- **Branches**: Create feature/fix branches named after issues, e.g. `issue-123-short-context`.
+- **Commits**: Small, atomic, passing tests. Imperative mood summaries (e.g., "Add feature X").
+- **PRs**: Target `main`, include problem statement, approach, and impact; respond to review promptly.
+
+## Rust Code Style & Practices
+
+- **Public APIs**: Provide explicit types and concise doc comments explaining behavior and invariants.
+- **Results/Options**: Prefer combinators (`map`, `and_then`, `transpose`, `unwrap_or_else`) over matches.
+- **No panics**: Avoid `unwrap`/`expect` outside tests and one-off tooling.
+- **Tracing**: Use `tracing` with `env-filter`; prefer structured fields over stringly logs.
+- **Async**: Use `tokio` multi-threaded runtime; prefer cancellation-safe code and timeouts at boundaries.
+
+## Testing Discipline
+
+- **TDD**: Start with a failing test named for behavior (e.g., `should_reject_invalid_version`).
+- **Placement**: Co-locate unit tests with modules; use `tests/` for cross-crate or integration flows.
+- **Determinism**: No network or time flakiness; mock Kubernetes/client boundaries where possible.
+- **Pre-merge**: Run `make check` and the full test suite relevant to the change.
+
+## Tooling & Dependencies
+
+- **Workspace tooling**: Prefer workspace-wide versions and settings in `Cargo.toml`.
+- **Dependency policy**: Keep dependencies minimal; prefer `no_std`-friendly and well-maintained crates.
+- **Security & licenses**: Keep `cargo-deny` clean; allowed licenses are defined in `deny.toml`.
+- **Supply chain**: Maintain audits; run vet/deny tasks included in `make check` where applicable.
+
+## Containers & Local Kubernetes
+
+- **Docker images**: Use `make docker` for local images; for CI/dev images see `docker/` and CI tasks.
+- **DevSpace**: For local deployment, run `devspace dev` from the repo root after `make quick`.
+- **Teardown**: Remove resources with `devspace purge` (use `--force-purge` if necessary).
+
+## Project Principles
+
+- **Energy efficiency**: Prefer performant, resource-efficient designs when options are functionally equivalent.
+- **Schema-first**: Ensure data at rest/in motion/in use has defined schema/metadata per the application model.
+- **Cloud-native**: Favor declarative designs and operators aligned with Kubernetes patterns.
