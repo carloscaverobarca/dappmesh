@@ -18,24 +18,12 @@ pub enum CmdOp {
 	CargoACLInstalled,
 	CargoDenyInstalled,
 	CargoBinstall,
-	CargoRunBin
+	CargoRunBin,
 }
 
-#[derive(Eq, PartialEq, Hash, Debug, Copy, Clone, EnumString, strum_macros::Display)]
-pub enum CargoOp {
-	CargoMakeInstalled,
-	CargoVetInstalled,
-	CargoACLInstalled,
-	CargoDenyInstalled,
+// Removed unused CargoOp in favor of direct checks via CmdOp
 
-}
-
-#[derive(Eq, PartialEq, Hash, Debug, Copy, Clone, EnumString, strum_macros::Display)]
-pub enum CmdInstall {
-	CargoDeps,
-}
-
-const ACCESS_TO_GHRC_CMD: &'static str =
+const ACCESS_TO_GHRC_CMD: &str =
 	"echo $GHRC_TOKEN | docker login ghcr.io -u $(git config --global user.name) --password-stdin";
 
 pub(crate) type Check = &'static str;
@@ -60,12 +48,6 @@ lazy_static! {
 
 	};
 
-	pub static ref CARGO_OPS: HashMap<&'static CargoOp, Exec> = hashmap! {
-		//find and dir commands https://crates.io/crates/coreutils
-		&CargoOp::CargoMakeInstalled => ("find \"$PWD/.bin\" -name \"cargo-make\"", "run 'dappctl install --cargo'"),
-		&CargoOp::CargoVetInstalled => ("find \"$PWD/.bin\" -name \"cargo-vet\"", "run 'dappctl install --cargo'"),
-		&CargoOp::CargoACLInstalled => ("find \"$PWD/.bin\" -name \"cargo-acl\"","run 'dappctl install --cargo'"),
-		&CargoOp::CargoDenyInstalled => ("find \"$PWD/.bin\" -name \"cargo-deny\"", "run 'dappctl install --cargo'"),
-	};
+	// No cargo-specific ops currently
 
 }

@@ -1,12 +1,10 @@
-use std::borrow::Cow;
 use std::ffi::OsStr;
 use std::io::Error;
 use std::ops::{Deref, DerefMut};
 use std::process::{Command, Output};
-use tokio::sync::Mutex;
 
 #[derive(Debug)]
-pub struct ExecCommand{
+pub struct ExecCommand {
 	command: Command,
 }
 
@@ -24,35 +22,24 @@ impl From<Command> for ExecCommand {
 
 impl From<&mut Command> for ExecCommand {
 	fn from(value: &mut Command) -> Self {
-		let val:&OsStr = value.get_program();
+		let val: &OsStr = value.get_program();
 		Self {
 			command: Command::new(val),
 		}
 	}
 }
 
-
 impl From<&str> for ExecCommand {
 	fn from(value: &str) -> Self {
 		let mut cmd = Command::new("sh");
-		cmd.arg("-c").arg(&value);
+		cmd.arg("-c").arg(value);
 		Self {
 			command: cmd,
 		}
 	}
 }
 
-
 impl ExecCommand {
-
-	pub fn new<S: AsRef<OsStr>>(program: S) -> Self {
-		let mut cmd = Command::new("sh");
-		cmd.arg("-c").arg(program);
-		Self {
-			command: cmd,
-		}
-	}
-
 	pub fn to_command(&self) -> Command {
 		let prog = &self.command.get_program();
 		let mut cmd = Command::new("sh");
@@ -70,9 +57,9 @@ impl ExecCommand {
 	}
 }
 
-impl Into<Command> for ExecCommand {
-	fn into(self) -> Command {
-		self.to_command()
+impl From<ExecCommand> for Command {
+	fn from(val: ExecCommand) -> Self {
+		val.to_command()
 	}
 }
 
@@ -80,9 +67,7 @@ trait ShellEnv {
 	fn init() -> ExecCommand;
 }
 
-struct WindowsShell {
-	command: ExecCommand
-}
+struct WindowsShell {}
 
 impl ShellEnv for WindowsShell {
 	fn init() -> ExecCommand {
@@ -90,15 +75,12 @@ impl ShellEnv for WindowsShell {
 		window_cmd.arg("/C");
 
 		ExecCommand {
-			command: window_cmd
+			command: window_cmd,
 		}
-
 	}
 }
 
-struct UnixShell {
-	command: ExecCommand
-}
+struct UnixShell {}
 
 impl ShellEnv for UnixShell {
 	fn init() -> ExecCommand {
@@ -106,13 +88,13 @@ impl ShellEnv for UnixShell {
 		unix_cmd.arg("-c");
 
 		ExecCommand {
-			command: unix_cmd
+			command: unix_cmd,
 		}
 	}
 }
 
 pub struct EnvironmentContext {
-	pub command: ExecCommand
+	pub command: ExecCommand,
 }
 
 impl EnvironmentContext {
@@ -124,7 +106,7 @@ impl EnvironmentContext {
 		};
 
 		EnvironmentContext {
-			command: cmd
+			command: cmd,
 		}
 	}
 }

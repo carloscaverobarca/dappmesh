@@ -1,13 +1,12 @@
-use std::collections::HashMap;
-use std::error::Error;
-use std::fmt::{Debug, Display};
-use std::hash::Hash;
-use crate::commands::{CmdOp,CMD_OPS, Exec};
-use crate::validation::{perform_check};
+use crate::commands::{CmdOp, Exec, CMD_OPS};
+use crate::validation::perform_check;
 use anyhow::Result;
 use cargo_run_bin::{binary, metadata};
+use std::collections::HashMap;
+use std::error::Error;
 use tokio::task::JoinSet;
 
+#[allow(dead_code)]
 pub async fn install_all() -> std::result::Result<(), Box<dyn Error>> {
 	let cmd_ops = &CMD_OPS;
 
@@ -15,22 +14,16 @@ pub async fn install_all() -> std::result::Result<(), Box<dyn Error>> {
 
 	final_tasks.spawn(gen_tasks(cmd_ops));
 
-	while let Some(res) = final_tasks.join_next().await {
-		continue;
-	}
+	while final_tasks.join_next().await.is_some() {}
 
 	Ok(())
-
 }
 
-
-async fn gen_tasks(op_map: &HashMap<&CmdOp, Exec>)
-{
+#[allow(dead_code)]
+async fn gen_tasks(op_map: &HashMap<&CmdOp, Exec>) {
 	let mut tasks: JoinSet<String> = JoinSet::new();
 
 	for (key, _) in op_map.iter() {
-		let (check, _) = *op_map.get(key).unwrap();
-
 		tasks.spawn(perform_check(**key));
 	}
 

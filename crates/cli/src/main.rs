@@ -1,14 +1,14 @@
 mod cli;
 mod commands;
-mod shell_env;
 mod setup;
+mod shell_env;
 mod validation;
 
 use crate::cli::{Cli, DevenvAction};
 use crate::setup::cargo_binaries;
+use crate::validation::validate_all;
 use clap::Parser;
 use std::error::Error;
-use crate::validation::validate_all;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
@@ -20,7 +20,6 @@ async fn main() -> Result<(), Box<dyn Error>> {
 			cargo_binaries().await?;
 		}
 		DevenvAction::Check => {
-
 			validate_all().await?;
 		}
 	}
