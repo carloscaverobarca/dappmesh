@@ -1,0 +1,114 @@
+# Build artifacts and compiled code
+/target/
+**/target/
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# Rust build artifacts
+Cargo.lock
+*.rlib
+*.rmeta
+*.d
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.cache
+
+# DevSpace and development tools
+.devspace/
+.mirrord/
+.devenv*
+devenv.local.nix
+.direnv/
+
+# Terraform files
+.terraform/
+.terraform.lock.hcl
+.terraform.tfstate.lock.info
+terraform.tfstate
+terraform.tfstate.backup
+
+# JetBrains
+*.iml
+.bin
+.idx
+
+# Pre-commit
+.pre-commit-config.yaml
+
+# Supply chain and security files (sensitive)
+supply-chain/
+audits.toml
+config.toml
+imports.lock
+
+# Documentation images (large binary files)
+docs/images/
+
+# Docker build context (if large)
+docker/
+
+# Release and CI artifacts
+release.toml
+Makefile.ci.toml
+Makefile.local.toml
+
+# Large binary files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.pdf
+*.zip
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node.js (if any)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python (if any)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Backup files
+*.bak
+*.backup
+*.orig
